@@ -1,442 +1,1099 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>CalmGaze – EMDR Begleiter</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #121212;
-      color: #e0e0e0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      touch-action: manipulation;
-    }
-
-    .app-container {
-      width: 95%;
-      max-width: 480px;
-      height: 90vh;
-      background: #1e1e1e;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-      position: relative;
-    }
-
-    h1 {
-      text-align: center;
-      color: #4dd0e1;
-      font-size: 1.5em;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      text-align: center;
-      font-size: 0.9em;
-      color: #aaa;
-      margin-bottom: 15px;
-    }
-
-    .warning-box {
-      background: #3a2b00;
-      color: #ffcc00;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.85em;
-      text-align: center;
-      margin-bottom: 15px;
-      border: 1px solid #5a4000;
-    }
-
-    button {
-      background: #4dd0e1;
-      color: #000;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 1em;
-      cursor: pointer;
-      font-weight: bold;
-      margin-top: 10px;
-    }
-
-    button:hover {
-      background: #00bcd4;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .section {
-      display: none;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .section.active {
-      display: flex;
-      opacity: 1;
-    }
-
-    .content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    p, ul {
-      font-size: 0.95em;
-      line-height: 1.6;
-    }
-
-    ul {
-      margin-left: 1.2em;
-      margin-top: 8px;
-    }
-
-    .emdr-container {
-      width: 100%;
-      height: 50px;
-      background: #000;
-      border-radius: 10px;
-      margin: 15px 0;
-      overflow: hidden;
-      position: relative;
-    }
-
-    #emdr-dot {
-      width: 28px;
-      height: 28px;
-      background: #ffd700;
-      border-radius: 50%;
-      position: absolute;
-      top: 11px;
-      left: 0;
-    }
-
-    .controls {
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    label {
-      font-size: 0.9em;
-      display: block;
-      margin-bottom: 8px;
-      color: #ccc;
-    }
-
-    input[type="range"] {
-      width: 80%;
-      margin: 10px auto;
-      accent-color: #4dd0e1;
-    }
-
-    .emergency-button {
-      position: absolute;
-      bottom: 15px;
-      right: 15px;
-      background: #d9534f;
-      color: white;
-      padding: 10px 14px;
-      border-radius: 24px;
-      font-size: 0.9em;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 8px rgba(217, 83, 79, 0.5);
-    }
-
-    .emergency-button:hover {
-      background: #c9302c;
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.9);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .modal-content {
-      background: #222;
-      padding: 25px;
-      border-radius: 14px;
-      max-width: 400px;
-      color: white;
-      text-align: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    }
-
-    .modal-content a {
-      color: #4dd0e1;
-      text-decoration: none;
-    }
-
-    .modal-content a:hover {
-      text-decoration: underline;
-    }
-
-    .back-btn {
-      background: #555 !important;
-      margin-top: 10px;
-      width: 100%;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapid Eye Movement Desensitization</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #1e1e1e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #e0e0e0;
+        }
+        
+        .container {
+            background: #2a2a2a;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 900px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid #40404a;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 2.2rem;
+            color: #4a90e2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .fullscreen-btn {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .fullscreen-btn:hover {
+            background: #3a7bcd;
+            transform: translateY(-2px);
+        }
+        
+        .fullscreen-btn:active {
+            transform: translateY(0);
+        }
+        
+        .accordion {
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #4a4a4a;
+            width: 100%;
+        }
+        
+        .accordion-item {
+            border-bottom: 1px solid #4a4a4a;
+        }
+        
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+        
+        .accordion-header {
+            background: #333;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .accordion-header:hover {
+            background: #3a3a3a;
+        }
+        
+        .accordion-header h2 {
+            color: #4a90e2;
+            font-size: 1.4rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .accordion-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: #4a90e2;
+        }
+        
+        .accordion-content {
+            background: #333;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .accordion-content.active {
+            max-height: 2000px;
+            padding: 20px;
+        }
+        
+        .accordion-content h3 {
+            color: #4a90e2;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #4a90e2;
+            padding-bottom: 8px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+        
+        .disclaimer {
+            background: #3a3a3a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #505050;
+            font-size: 0.95rem;
+            color: #e74c3c;
+            line-height: 1.5;
+        }
+        
+        .emdr-phases {
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+        
+        .emdr-phases p {
+            margin-bottom: 15px;
+        }
+        
+        .emdr-phases h4 {
+            color: #4a90e2;
+            margin: 15px 0 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        .emdr-summary {
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4a90e2;
+        }
+        
+        .emdr-summary h4 {
+            color: #4a90e2;
+            margin-top: 0;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        label {
+            font-weight: 500;
+            font-size: 1.15rem;
+            color: #b0b0b0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .label-text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .value-display {
+            background: #333;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #4a90e2;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: #3a3a3a;
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #4a90e2;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 2px solid #357abd;
+            transition: all 0.2s ease;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #5a9ee3;
+            transform: scale(1.1);
+        }
+        
+        .time-display {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 15px 0;
+            color: #4a90e2;
+            background: #333;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #4a4a4a;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 55px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            min-width: 120px;
+        }
+        
+        .start-btn {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .pause-btn {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .reset-btn {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+        
+        button:active {
+            transform: translateY(0) scale(1);
+        }
+        
+        .visualization-container {
+            position: relative;
+            width: 100%;
+            margin: 35px 0;
+        }
+        
+        .visualization {
+            width: 100%;
+            height: 180px;
+            background: #252525;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #404040;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.4), 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .visualization.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw !important;
+            height: 100vh !important;
+            border-radius: 0;
+            z-index: 1000;
+            margin: 0;
+            border: none;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+        }
+        
+        .fullscreen-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(42, 42, 42, 0.9);
+            padding: 15px 20px;
+            border-radius: 15px;
+            display: flex;
+            gap: 15px;
+            z-index: 1001;
+            border: 1px solid #4a4a4a;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            display: none;
+        }
+        
+        .fullscreen-exit-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .fullscreen-exit-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .ball {
+            width: 32px;
+            height: 32px;
+            background: #4a90e2;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 28px rgba(74, 144, 226, 0.95);
+            animation: pulse 0.8s infinite alternate;
+            z-index: 2;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 28px rgba(74, 144, 226, 0.95);
+                transform: translateY(-50%) scale(1);
+            }
+            100% {
+                box-shadow: 0 0 38px rgba(74, 144, 226, 1);
+                transform: translateY(-50%) scale(1.1);
+            }
+        }
+        
+        .status {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-top: 25px;
+            min-height: 35px;
+            color: #4a90e2;
+            font-weight: 600;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #3a3a3a;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: none;
+            border: 1px solid #4a4a4a;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4a90e2, #357abd);
+            border-radius: 4px;
+            transition: width 0.1s linear;
+        }
+        
+        .audio-warning {
+            text-align: center;
+            color: #e67e22;
+            font-size: 1.1rem;
+            margin: 15px 0;
+            padding: 12px;
+            background: rgba(230, 126, 34, 0.15);
+            border-radius: 8px;
+            border: 1px solid rgba(230, 126, 34, 0.4);
+            font-weight: 500;
+        }
+        
+        .audio-test {
+            text-align: center;
+            margin: 25px 0 15px;
+            padding: 18px;
+            background: rgba(74, 144, 226, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(74, 144, 226, 0.3);
+        }
+        
+        .audio-test p {
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: #b0b0b0;
+        }
+        
+        .audio-test button {
+            background: #4a90e2;
+            margin: 0 12px;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .visualization {
+                height: 140px;
+            }
+            
+            .ball {
+                width: 28px;
+                height: 28px;
+            }
+            
+            .button-group {
+                gap: 12px;
+            }
+            
+            button {
+                padding: 12px 20px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .controls {
+                gap: 20px;
+            }
+            
+            .control-group {
+                gap: 10px;
+            }
+            
+            label {
+                font-size: 1.05rem;
+            }
+            
+            .time-display {
+                font-size: 1.4rem;
+                padding: 10px;
+            }
+        }
+    </style>
 </head>
 <body>
-
-  <div class="app-container">
-
-    <!-- Home mit Warnung -->
-    <section id="home" class="section active">
-      <div class="content">
-        <h1>CalmGaze</h1>
-        <p class="subtitle">Unterstützung für EMDR-Therapie</p>
-        <div class="warning-box">
-          ⚠️ Diese App ersetzt <strong>keine Therapie</strong>.<br>Nutzung nur <strong>unter Anleitung eines Therapeuten</strong>.
-        </div>
-        <button onclick="showSection('education')">Weiter</button>
-      </div>
-    </section>
-
-    <!-- Bildung -->
-    <section id="education" class="section">
-      <div class="content">
-        <h1>Was ist EMDR?</h1>
-        <p>
-          EMDR hilft, traumatische Erinnerungen zu verarbeiten – oft mithilfe von <strong>Augenbewegungen</strong> oder <strong>bilateraler Stimulation</strong>.
+    <div class="container">
+        <h1>Rapid Eye Movement Desensitization</h1>
+        <p class="description">
+            Diese Anwendung unterstützt Sie bei der Rapid Eye Movement Desensitization Technik. 
+            Folgen Sie dem sich bewegenden Ball mit Ihren Augen, während Sie tief und gleichmäßig atmen.
         </p>
-        <p>
-          Diese App bietet <strong>keine Ersatztherapie</strong>, sondern kann als <em>unterstützendes Werkzeug</em> dienen – <strong>immer im Kontakt mit deinem Therapeuten</strong>.
-        </p>
-        <button onclick="showSection('tools')">Übungen</button>
-        <button onclick="showSection('home')" class="back-btn">Zurück</button>
-      </div>
-    </section>
-
-    <!-- Tools -->
-    <section id="tools" class="section">
-      <div class="content">
-        <h1>Regulation</h1>
-
-        <button onclick="startBreathing()">🫁 Atemübung (4-4-4-4)</button>
-        <div id="breathingText" class="info-text"></div>
-
-        <button onclick="showGrounding()" style="margin-top: 10px;">👣 5-4-3-2-1 Bodenübung</button>
-        <div id="groundingText" class="info-text"></div>
-
-        <button onclick="showSection('emdr')" style="margin-top: 15px;">➡️ Bilaterale Stimulation</button>
-        <button onclick="showSection('education')" class="back-btn">Zurück</button>
-      </div>
-    </section>
-
-    <!-- EMDR Animation + Ton -->
-    <section id="emdr" class="section">
-      <div class="content">
-        <h1>↔️ Bilaterale Stimulation</h1>
-        <div class="warning-box">
-          Nur unter therapeutischer Anleitung nutzen!<br>Bei Unwohlsein sofort stoppen.
+        
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header" id="instructionsToggle">
+                    <h2><i class="icon">📖</i> Anleitung & Informationen</h2>
+                    <span class="accordion-icon">▶</span>
+                </div>
+                <div class="accordion-content" id="instructionsContent">
+                    <h3>So funktioniert die Sitzung:</h3>
+                    <ol>
+                        <li>Setzen Sie sich bequem hin und entspannen Sie Ihre Augenmuskulatur</li>
+                        <li>Klicken Sie auf "Start" um die Sitzung zu beginnen</li>
+                        <li>Folgen Sie dem sich bewegenden Ball ausschließlich mit Ihren Augen</li>
+                        <li>Hören Sie den Tick-Ton, der abwechselnd im linken und rechten Ohr ertönt</li>
+                        <li>Atmen Sie tief und gleichmäßig während der gesamten Sitzung</li>
+                        <li>Halten Sie Ihren Kopf möglichst ruhig, nur Ihre Augen bewegen sich</li>
+                        <li>Beenden Sie die Sitzung langsam und nehmen Sie sich Zeit zum Abschalten</li>
+                        <li>Für optimale Ergebnisse empfehlen wir 5-15 Minuten pro Sitzung</li>
+                        <li>Verwenden Sie Kopfhörer für den besten stereophonen Effekt</li>
+                        <li>Wiederholen Sie die Sitzung regelmäßig für beste Ergebnisse</li>
+                    </ol>
+                    
+                    <div class="disclaimer">
+                        <strong>Haftungsausschluss:</strong><br>
+                        Diese Anwendung dient ausschließlich informativen und unterhaltsamen Zwecken. 
+                        Sie ersetzt nicht die Behandlung durch einen qualifizierten Arzt oder Therapeuten. 
+                        Bei psychischen Erkrankungen oder gesundheitlichen Problemen konsultieren Sie bitte 
+                        einen Facharzt. Der Anbieter übernimmt keine Haftung für eventuelle Schäden, 
+                        die durch die Nutzung dieser Anwendung entstehen könnten. 
+                        Die Nutzung erfolgt auf eigene Verantwortung.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <div class="accordion-header" id="emdrToggle">
+                    <h2><i class="icon">🧠</i> EMDR Therapiephasen</h2>
+                    <span class="accordion-icon">▶</span>
+                </div>
+                <div class="accordion-content" id="emdrContent">
+                    <div class="emdr-phases">
+                        <p>Die Rapid Eye Movement Desensitization and Reprocessing (EMDR) Therapie folgt einem strukturierten Acht-Phasen-Protokoll. Die siebte und achte Phase dienen dazu, Sie wieder zu beruhigen und den Verlauf der Therapiesitzungen zu analysieren. Alle Phasen sind wichtig, aber nicht alle Phasen sind in jeder Sitzung mit einem Therapeuten enthalten.</p>
+                        
+                        <h4>Phase 1: Informationsbeschaffung und -austausch</h4>
+                        <p>Dazu gehört ein Gespräch über Ihre Gründe für die Therapie und einige Informationen zu Ihrer persönlichen Vorgeschichte. Ihr Therapeut erstellt in Phase 1 außerdem einen Behandlungsplan.</p>
+                        
+                        <h4>Phase 2: Vorbereitung</h4>
+                        <p>In Phase 2 erklärt der Therapeut Ihnen vor allem die Wirkungsweise von EMDR und den Umgang mit belastenden Emotionen, die während der Sitzungen auftreten können.</p>
+                        
+                        <h4>Phase 3: Beurteilung</h4>
+                        <p>In Phase 3 identifizieren Sie gemeinsam mit Ihrem Therapeuten die traumatischen Ereignisse oder Umstände, die Sie in der Therapie ansprechen möchten. Dazu gehört das Gespräch über Details der Ereignisse und die damit verbundenen Emotionen sowie die Frage, wie Sie in Zukunft darüber denken und fühlen möchten.</p>
+                        
+                        <h4>Phase 4: Desensibilisierung</h4>
+                        <p>In Phase 4 konzentrieren Sie sich auf die Zielerinnerung, während Ihr Therapeut Sie durch Augenbewegungen führt. Sie teilen auch alle neuen Gedanken oder Gefühle über die Quelle Ihres Traumas mit.</p>
+                        
+                        <h4>Phase 5: Installation</h4>
+                        <p>Dies ist ein wichtiger Teil der Therapie. Hier beginnen Sie, positive Gefühle und Gedanken mit einer Erinnerung zu verknüpfen, die zuvor mit traumatischen oder unangenehmen Emotionen verknüpft war.</p>
+                        
+                        <h4>Phase 6: Körperscan</h4>
+                        <p>Während Sie an eine Erinnerung denken, die Gegenstand Ihrer Therapie ist, achten Sie genau auf Ihre körperlichen Reaktionen. Ziel ist es, dass Sie im Verlauf der Therapie immer weniger negative körperliche Symptome haben, bis Sie gar keine mehr haben.</p>
+                        
+                        <h4>Phase 7: Abschluss</h4>
+                        <p>So enden viele Sitzungen. Ihr EMDR-Therapeut hilft Ihnen, Ruhe und Sicherheit zu bewahren. Sie und Ihr Therapeut sprechen darüber, wie die Zielerinnerungen verarbeitet wurden und wie Sie jetzt darüber denken. Ihr Therapeut zeigt Ihnen auch Möglichkeiten auf, mit emotionalen Herausforderungen umzugehen, die zwischen den Sitzungen auftreten können.</p>
+                        
+                        <h4>Phase 8: Neubewertung</h4>
+                        <p>Obwohl dies Phase 8 ist, beginnen die meisten Sitzungen so, sobald der aktive Teil der Therapie begonnen hat. In dieser Phase können Sie gemeinsam mit Ihrem Therapeuten den Therapieverlauf beurteilen und über neue Erinnerungen, Gefühle oder Gedanken sprechen, die seit der letzten Sitzung aufgetreten sind. Phase 8 dient auch dazu, Änderungen an Ihrem Behandlungsplan vorzunehmen.</p>
+                        
+                        <div class="emdr-summary">
+                            <h4>Kurz gesagt:</h4>
+                            <p>Wenn Sie eine EMDR-Behandlung zur Verarbeitung eines traumatischen Ereignisses oder einer traumatischen Erinnerung erhalten, können drei bis sechs Sitzungen erforderlich sein. Ist das belastende Ereignis komplexer oder erstreckt es sich über einen längeren Zeitraum, können acht bis zwölf Sitzungen oder sogar mehr erforderlich sein.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <div class="emdr-container">
-          <div id="emdr-dot"></div>
+        
+        <div class="audio-warning">
+            🔊 Bitte tragen Sie Kopfhörer, um den Stereoeffekt (linker/rechter Ton) vollständig zu erleben
         </div>
-
+        
+        <div class="audio-test">
+            <p>Audio-Test (stereo):</p>
+            <button id="testLeft">🔊 Linker Kanal</button>
+            <button id="testRight">🔊 Rechter Kanal</button>
+        </div>
+        
         <div class="controls">
-          <label>Geschwindigkeit</label>
-          <input type="range" id="speed" min="1" max="10" value="5" />
-          <button onclick="toggleEMDR()">▶️ Start / ⏹️ Stop</button>
-          <button onclick="toggleSound()" style="background:#8e44ad;">🔊 Ton: Aus</button>
+            <div class="control-group">
+                <label>
+                    <span class="label-text">Dauer (Minuten):</span>
+                    <span class="value-display" id="durationValue">5</span>
+                </label>
+                <input type="range" id="duration" min="1" max="30" value="5">
+                <div class="time-display">Gesamtzeit: <span id="totalTime">5:00</span></div>
+            </div>
+            
+            <div class="control-group">
+                <label>
+                    <span class="label-text">Geschwindigkeit:</span>
+                    <span class="value-display" id="speedValue">Sehr Schnell</span>
+                </label>
+                <input type="range" id="speed" min="1" max="4" value="4" step="1">
+            </div>
         </div>
-
-        <button onclick="showSection('tools')" class="back-btn">Zurück</button>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- Notfall-Button (immer sichtbar) -->
-  <div class="emergency-button" onclick="showCrisis()">
-    🆘 Notfall
-  </div>
-
-  <!-- Krisenmodal -->
-  <div id="crisisModal" class="modal">
-    <div class="modal-content">
-      <h3>🚨 Du bist nicht allein</h3>
-      <p>Wenn du dich in einer Krise befindest:</p>
-      <ul style="text-align: left;">
-        <li><strong>Telefonseelsorge:</strong> 0800 111 0 111 (kostenlos, 24/7)</li>
-        <li><strong>Online-Chat:</strong> <a href="https://www.dial.de" target="_blank">dial.de</a></li>
-        <li><strong>Notruf:</strong> 112</li>
-      </ul>
-      <button onclick="hideCrisis()" class="back-btn">Schließen</button>
+        
+        <div class="visualization-container">
+            <div class="visualization" id="visualization">
+                <div class="ball" id="ball"></div>
+            </div>
+            
+            <div class="fullscreen-controls" id="fullscreenControls">
+                <button class="fullscreen-exit-btn" id="exitFullscreenBtn">
+                    🗙 Verlassen
+                </button>
+            </div>
+        </div>
+        
+        <div class="controls-header" style="margin-top: 10px;">
+            <div></div>
+            <button class="fullscreen-btn" id="fullscreenBtn">
+                🖥️ Vollbild (Animation)
+            </button>
+        </div>
+        
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="button-group">
+            <button id="startBtn" class="start-btn">▶ Start</button>
+            <button id="pauseBtn" class="pause-btn" disabled>⏸ Pause</button>
+            <button id="resetBtn" class="reset-btn">⟲ Reset</button>
+        </div>
+        
+        <div class="status" id="status">Bereit</div>
     </div>
-  </div>
 
-  <script>
-    // --- Globale Variablen ---
-    let emdrInterval;
-    let soundInterval;
-    let dot = document.getElementById('emdr-dot');
-    let isMoving = false;
-    let isPlayingSound = false;
-    let audioContext, oscillator, panner;
-
-    // --- Abspielen von Ton (Web Audio API) ---
-    function initAudio() {
-      if (audioContext) return;
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    }
-
-    function playSound(side) {
-      if (!audioContext) return;
-      if (oscillator) {
-        oscillator.stop();
-        oscillator.disconnect();
-      }
-      oscillator = audioContext.createOscillator();
-      const gainNode = audioContext.createGain();
-      gainNode.gain.value = 0.1; // Leise halten
-
-      panner = audioContext.createStereoPanner();
-      panner.pan.value = side === 'left' ? -1 : 1;
-
-      oscillator.connect(gainNode);
-      gainNode.connect(panner);
-      panner.connect(audioContext.destination);
-
-      oscillator.frequency.value = 800; // heller Ton
-      oscillator.type = 'sine';
-      oscillator.start();
-    }
-
-    function stopSound() {
-      if (oscillator) {
-        oscillator.stop();
-        oscillator.disconnect();
-        oscillator = null;
-      }
-      if (audioContext) {
-        audioContext.close().then(() => {
-          audioContext = null;
+    <script>
+        // Fullscreen variables
+        let isFullscreen = false;
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const exitFullscreenBtn = document.getElementById('exitFullscreenBtn');
+        const visualization = document.getElementById('visualization');
+        const fullscreenControls = document.getElementById('fullscreenControls');
+        const container = document.querySelector('.container');
+        
+        // Store animation state
+        let animationState = {
+            isRunning: false,
+            isPaused: false,
+            ballPosition: 0,
+            currentDirection: 'right'
+        };
+        
+        // Toggle fullscreen mode for visualization only
+        function toggleFullscreen() {
+            if (!isFullscreen) {
+                // Save current animation state
+                animationState.isRunning = isRunning;
+                animationState.isPaused = isPaused;
+                animationState.ballPosition = ballPosition;
+                animationState.currentDirection = currentDirection;
+                
+                // Enter fullscreen mode
+                visualization.classList.add('fullscreen');
+                fullscreenControls.style.display = 'flex';
+                isFullscreen = true;
+                
+                // Disable scrolling
+                document.body.style.overflow = 'hidden';
+                
+                // Update button text
+                fullscreenBtn.innerHTML = '🗗 Normal';
+                
+                // Reinitialize visualization width in fullscreen
+                initVisualization();
+                
+                // Restore animation if it was running
+                if (animationState.isRunning && !animationState.isPaused) {
+                    // Continue animation with saved state
+                    ballPosition = animationState.ballPosition;
+                    currentDirection = animationState.currentDirection;
+                    ball.style.left = `${ballPosition}px`;
+                    if (!animationId) {
+                        animationId = setTimeout(animateBall, speedSettings[speed].interval);
+                    }
+                }
+            } else {
+                // Save state before exiting
+                animationState.ballPosition = ballPosition;
+                animationState.currentDirection = currentDirection;
+                
+                // Exit fullscreen mode
+                visualization.classList.remove('fullscreen');
+                fullscreenControls.style.display = 'none';
+                isFullscreen = false;
+                
+                // Re-enable scrolling
+                document.body.style.overflow = '';
+                
+                // Update button text
+                fullscreenBtn.innerHTML = '🖥️ Vollbild (Animation)';
+                
+                // Reinitialize visualization width in normal mode
+                initVisualization();
+                
+                // Restore ball position
+                ball.style.left = `${animationState.ballPosition}px`;
+            }
+        }
+        
+        // Exit fullscreen
+        function exitFullscreen() {
+            if (isFullscreen) {
+                toggleFullscreen();
+            }
+        }
+        
+        // Handle ESC key for fullscreen exit
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && isFullscreen) {
+                toggleFullscreen();
+            }
         });
-      }
-    }
-
-    // --- EMDR Lichtanimation ---
-    function toggleEMDR() {
-      const dot = document.getElementById('emdr-dot');
-      const speed = 110 - document.getElementById('speed').value * 10; // 10 bis 100ms
-      let position = 'left';
-
-      if (isMoving) {
-        clearInterval(emdrInterval);
-        isMoving = false;
-        document.querySelector('#emdr button:nth-child(3)').textContent = '▶️ Start';
-      } else {
-        initAudio(); // Audio bereit machen
-        emdrInterval = setInterval(() => {
-          if (position === 'left') {
-            dot.style.transform = 'translateX(calc(100% - 28px))';
-            position = 'right';
-            if (isPlayingSound) playSound('right');
-          } else {
-            dot.style.transform = 'translateX(0)';
-            position = 'left';
-            if (isPlayingSound) playSound('left');
-          }
-        }, speed);
-        isMoving = true;
-        document.querySelector('#emdr button:nth-child(3)').textContent = '⏹️ Stop';
-      }
-    }
-
-    // --- Ton ein-/ausschalten ---
-    function toggleSound() {
-      const btn = document.querySelector('#emdr button:nth-child(4)');
-      if (!isPlayingSound) {
-        isPlayingSound = true;
-        btn.textContent = '🔊 Ton: An';
-        btn.style.background = '#27ae60';
-        if (isMoving) playSound('left'); // Starte mit links
-      } else {
-        isPlayingSound = false;
-        btn.textContent = '🔊 Ton: Aus';
-        btn.style.background = '#8e44ad';
-        stopSound();
-      }
-    }
-
-    // --- Atemübung ---
-    function startBreathing() {
-      const text = document.getElementById('breathingText');
-      const phases = ['Einatmen... 🌬️', 'Halten... ⏳', 'Ausatmen... 🌬️💨', 'Pause... 🧘'];
-      let i = 0;
-      text.innerHTML = phases[0];
-      setInterval(() => {
-        i = (i + 1) % phases.length;
-        text.innerHTML = phases[i];
-      }, 4000);
-    }
-
-    // --- Bodenübung ---
-    function showGrounding() {
-      document.getElementById('groundingText').innerHTML = `
-        <strong>5-4-3-2-1 Methode:</strong><br>
-        • 5 Dinge sehen<br>
-        • 4 Dinge fühlen<br>
-        • 3 Dinge hören<br>
-        • 2 Dinge riechen<br>
-        • 1 Gefühl benennen
-      `;
-    }
-
-    // --- Navigation ---
-    function showSection(id) {
-      document.querySelectorAll('.section').forEach(sec => {
-        sec.classList.remove('active');
-      });
-      document.getElementById(id).classList.add('active');
-    }
-
-    // --- Krisenmodus ---
-    function showCrisis() {
-      document.getElementById('crisisModal').style.display = 'flex';
-    }
-    function hideCrisis() {
-      document.getElementById('crisisModal').style.display = 'none';
-    }
-
-    // --- Touch-Optimierung ---
-    document.addEventListener('touchstart', function() {
-      if (!audioContext) initAudio(); // iOS braucht Interaktion für Audio
-    }, { passive: true });
-  </script>
-
+        
+        // Audio context and nodes
+        let audioContext = null;
+        let leftPanner = null;
+        let rightPanner = null;
+        let audioInitialized = false;
+        
+        // Initialize Web Audio API
+        function initAudio() {
+            if (audioContext) return;
+            
+            try {
+                // Create audio context
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Create panning nodes
+                leftPanner = audioContext.createStereoPanner();
+                rightPanner = audioContext.createStereoPanner();
+                
+                // Set panning positions
+                leftPanner.pan.value = -1; // Full left
+                rightPanner.pan.value = 1;  // Full right
+                
+                // Connect to destination
+                leftPanner.connect(audioContext.destination);
+                rightPanner.connect(audioContext.destination);
+                
+                audioInitialized = true;
+                document.getElementById('status').textContent = 'Audio bereit';
+                
+            } catch (e) {
+                console.error("Audio initialization failed:", e);
+                document.getElementById('status').textContent = 'Fehler: Audio nicht verfügbar';
+            }
+        }
+        
+        // Play beep sound
+        function playBeep(pannerNode) {
+            if (!audioContext || audioContext.state === 'closed') {
+                initAudio();
+                if (!audioContext) return;
+            }
+            
+            // Resume audio context if suspended (browser requirement)
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+            
+            try {
+                // Create oscillator
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                // Configure sound
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                
+                // Set volume and fade out
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.08);
+                
+                // Connect nodes
+                oscillator.connect(gainNode);
+                gainNode.connect(pannerNode);
+                
+                // Play sound
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.08);
+                
+            } catch (e) {
+                console.error("Error playing sound:", e);
+            }
+        }
+        
+        // Test audio functions
+        function testLeftSound() {
+            initAudio();
+            if (audioContext && leftPanner) {
+                playBeep(leftPanner);
+                document.getElementById('status').textContent = '🔊 Linker Ton getestet';
+            } else {
+                document.getElementById('status').textContent = 'Audio nicht verfügbar';
+            }
+        }
+        
+        function testRightSound() {
+            initAudio();
+            if (audioContext && rightPanner) {
+                playBeep(rightPanner);
+                document.getElementById('status').textContent = '🔊 Rechter Ton getestet';
+            } else {
+                document.getElementById('status').textContent = 'Audio nicht verfügbar';
+            }
+        }
+        
+        // Toggle accordion
+        function toggleAccordion() {
+            const content = this.nextElementSibling;
+            const icon = this.querySelector('.accordion-icon');
+            
+            content.classList.toggle('active');
+            icon.textContent = content.classList.contains('active') ? '▼' : '▶';
+        }
+        
+        // Add event listeners to all accordion headers
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', toggleAccordion);
+        });
+        
+        // DOM Elements
+        const durationSlider = document.getElementById('duration');
+        const durationValue = document.getElementById('durationValue');
+        const totalTime = document.getElementById('totalTime');
+        const speedSlider = document.getElementById('speed');
+        const speedValue = document.getElementById('speedValue');
+        const ball = document.getElementById('ball');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const status = document.getElementById('status');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const testLeftBtn = document.getElementById('testLeft');
+        const testRightBtn = document.getElementById('testRight');
+        
+        // Variables
+        let duration = 5; // in minutes
+        let speed = 4; // 1: slow, 2: medium, 3: fast, 4: very fast
+        let isRunning = false;
+        let isPaused = false;
+        let animationId = null;
+        let startTime = null;
+        let endTime = null;
+        let currentDirection = 'right';
+        let visualizationWidth = 0;
+        let ballPosition = 0;
+        let moveStep = 0;
+        
+        // Speed settings (much faster)
+        const speedSettings = {
+            1: { step: 12, interval: 100 },   // Slow
+            2: { step: 18, interval: 70 },    // Medium
+            3: { step: 24, interval: 50 },    // Fast
+            4: { step: 32, interval: 30 }     // Very fast
+        };
+        
+        // Update duration display
+        durationSlider.addEventListener('input', function() {
+            duration = parseInt(this.value);
+            durationValue.textContent = duration;
+            updateTimeDisplay();
+        });
+        
+        // Update speed display
+        speedSlider.addEventListener('input', function() {
+            speed = parseInt(this.value);
+            speedValue.textContent = speed === 1 ? 'Langsam' : 
+                                   speed === 2 ? 'Mittel' : 
+                                   speed === 3 ? 'Schnell' : 'Sehr Schnell';
+        });
+        
+        // Update time display
+        function updateTimeDisplay() {
+            const minutes = Math.floor(duration);
+            const seconds = 0;
+            totalTime.textContent = `${minutes.toString().padStart(1, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // Initialize visualization width
+        function initVisualization() {
+            const currentVisualization = document.getElementById('visualization');
+            visualizationWidth = currentVisualization.offsetWidth - 32;
+            moveStep = speedSettings[speed].step;
+            
+            // Update ball position if it exists
+            if (ball && ballPosition !== undefined) {
+                // Keep ball within bounds
+                if (ballPosition > visualizationWidth) {
+                    ballPosition = visualizationWidth;
+                }
+                if (ballPosition < 0) {
+                    ballPosition = 0;
+                }
+                ball.style.left = `${ballPosition}px`;
+            }
+        }
+        
+        // Play sound based on direction
+        function playSound(direction) {
+            initAudio();
+            
+            if (direction === 'right' && rightPanner) {
+                playBeep(rightPanner);
+            } else if (direction === 'left' && leftPanner) {
+                playBeep(leftPanner);
+            }
+        }
+        
+        // Animation function
+        function animateBall() {
+            if (!isRunning || isPaused) return;
+            
+            // Update position
+            if (currentDirection === 'right') {
+                ballPosition += moveStep;
+                if (ballPosition >= visualizationWidth) {
+                    ballPosition = visualizationWidth;
+                    currentDirection = 'left';
+                    playSound('left');
+                }
+            } else {
+                ballPosition -= moveStep;
+                if (ballPosition <= 0) {
+                    ballPosition = 0;
+                    currentDirection = 'right';
+                    playSound('right');
+                }
+            }
+            
+            // Update ball position
+            ball.style.left = `${ballPosition}px`;
+            
+            // Update progress bar
+            const elapsed = Date.now() - startTime;
+            const total = duration * 60 * 1000;
+            const progress = Math.min(100, (elapsed / total) * 100);
+            progressBar.style.width = `${progress}%`;
+            
+            // Check if time is up
+            const currentTime = Date.now();
+            if (currentTime >= endTime) {
+                stopAnimation();
+                status.textContent = '✅ Fertig! Entspannen Sie sich.';
+                startBtn.disabled = false;
+                pauseBtn.disabled = true;
+                progressContainer.style.display = 'none';
+                return;
+            }
+            
+            // Continue animation
+            animationId = setTimeout(animateBall, speedSettings[speed].interval);
+        }
+        
+        // Start animation
+        function startAnimation() {
+            // Initialize audio on user interaction
+            initAudio();
+            
+            if (isRunning && !isPaused) return;
+            
+            initVisualization();
+            
+            if (isPaused) {
+                // Resume from pause
+                endTime = endTime + (Date.now() - pausedTime);
+                isPaused = false;
+            } else {
+                // New session
+                startTime = Date.now();
+                endTime = startTime + (duration * 60 * 1000);
+                ballPosition = 0;
+                currentDirection = 'right';
+                ball.style.left = '0px';
+                progressContainer.style.display = 'block';
+                progressBar.style.width = '0%';
+            }
+            
+            isRunning = true;
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            status.textContent = '▶ In Bearbeitung...';
+            progressContainer.style.display = 'block';
+            
+            animateBall();
+        }
+        
+        // Stop animation
+        function stopAnimation() {
+            isRunning = false;
+            isPaused = false;
+            if (animationId) {
+                clearTimeout(animationId);
+                animationId = null;
+            }
+            progressContainer.style.display = 'none';
+        }
+        
+        // Pause animation
+        let pausedTime = null;
+        function pauseAnimation() {
+            if (!isRunning || isPaused) return;
+            
+            isPaused = true;
+            pausedTime = Date.now();
+            if (animationId) {
+                clearTimeout(animationId);
+                animationId = null;
+            }
+            status.textContent = '⏸ Pausiert';
+            pauseBtn.disabled = true;
+            startBtn.disabled = false;
+        }
+        
+        // Reset animation
+        function resetAnimation() {
+            stopAnimation();
+            ballPosition = 0;
+            currentDirection = 'right';
+            ball.style.left = '0px';
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            status.textContent = 'Bereit';
+            progressContainer.style.display = 'none';
+        }
+        
+        // Event Listeners
+        startBtn.addEventListener('click', startAnimation);
+        pauseBtn.addEventListener('click', pauseAnimation);
+        resetBtn.addEventListener('click', resetAnimation);
+        testLeftBtn.addEventListener('click', testLeftSound);
+        testRightBtn.addEventListener('click', testRightSound);
+        fullscreenBtn.addEventListener('click', toggleFullscreen);
+        exitFullscreenBtn.addEventListener('click', exitFullscreen);
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            // Always reinitialize visualization width on resize
+            if (isRunning && !isPaused) {
+                initVisualization();
+                ball.style.left = `${ballPosition}px`;
+            } else {
+                initVisualization();
+            }
+        });
+        
+        // Initialize
+        updateTimeDisplay();
+        initVisualization();
+        
+        // Initialize audio context on any user interaction
+        document.addEventListener('click', function() {
+            initAudio();
+        }, { once: true });
+    </script>
 </body>
 </html>
